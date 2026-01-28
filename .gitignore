@@ -11,3 +11,5 @@ Thumbs.db
 # Project specific
 node_modules/
 .env
+
+electric_field.code-workspace
