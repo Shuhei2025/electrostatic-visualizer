@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrostatic Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="error-log"
+        style="position:fixed; top:0; left:0; width:100%; background:rgba(255,0,0,0.8); color:white; z-index:9999; display:none; padding:10px; font-family:monospace;">
+    </div>
+    <div class="container">
+        <aside class="sidebar">
+            <h1>Electrostatic Visualizer</h1>
+            <p class="subtitle">Interactive Visualization</p>
+
+            <div class="controls">
+                <div class="charge-control">
+                    <h2>Charge 1</h2>
+                    <div class="control-group">
+                        <label>X Position <span id="val-q1-x">30</span></label>
+                        <input type="range" id="q1-x" min="0" max="100" value="30">
+                    </div>
+                    <div class="control-group">
+                        <label>Y Position <span id="val-q1-y">50</span></label>
+                        <input type="range" id="q1-y" min="0" max="100" value="50">
+                    </div>
+                    <div class="control-group">
+                        <label>Charge (q) <span id="val-q1-q">-10</span></label>
+                        <input type="range" id="q1-q" min="-10" max="10" value="-10">
+                    </div>
+                </div>
+
+                <div class="charge-control">
+                    <h2>Charge 2</h2>
+                    <div class="control-group">
+                        <label>X Position <span id="val-q2-x">70</span></label>
+                        <input type="range" id="q2-x" min="0" max="100" value="70">
+                    </div>
+                    <div class="control-group">
+                        <label>Y Position <span id="val-q2-y">50</span></label>
+                        <input type="range" id="q2-y" min="0" max="100" value="50">
+                    </div>
+                    <div class="control-group">
+                        <label>Charge (q) <span id="val-q2-q">10</span></label>
+                        <input type="range" id="q2-q" min="-10" max="10" value="10">
+                    </div>
+                </div>
+                <div class="charge-control">
+                    <h2>Settings</h2>
+                    <div class="control-group">
+                        <label>
+                            <input type="checkbox" id="show-lines"> Show Field Lines
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label>Z Scale (3D)</label>
+                        <input type="range" id="z-scale" min="0.01" max="5.0" step="0.01" value="1.0">
+                    </div>
+                    <div class="control-group">
+                        <label>Max Potential (Cap)</label>
+                        <input type="range" id="max-potential" min="10" max="1000" step="10" value="500">
+                    </div>
+                    <div class="control-group">
+                        <label>
+                            <input type="checkbox" id="show-tooltip"> Show Tooltip (3D)
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label>
+                            <input type="checkbox" id="show-spikes-x"> Show Spikes X
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label>
+                            <input type="checkbox" id="show-spikes-y"> Show Spikes Y
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label>
+                            <input type="checkbox" id="show-contours"> Show Contours
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label>
+                            <input type="checkbox" id="show-grid" checked> Show Grid
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label>
+                            <input type="checkbox" id="show-labels" checked> Show Labels
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="info">
+                <p>Adjust sliders to move charges and change their magnitude.</p>
+            </div>
+        </aside>
+
+        <main class="canvas-container">
+            <div class="view-switcher">
+                <button class="view-tab active" data-view="2d">2D Field</button>
+                <button class="view-tab" data-view="3d">3D Potential</button>
+            </div>
+
+            <div id="view-2d" class="view-content active">
+                <canvas id="fieldCanvas"></canvas>
+                <div class="overlay-info">
+                    <span class="legend-item"><span class="dot positive"></span> + Charge</span>
+                    <span class="legend-item"><span class="dot negative"></span> - Charge</span>
+                </div>
+            </div>
+
+            <div id="view-3d" class="view-content">
+                <div id="potentialGraph"></div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js?v=fix46"></script>
+</body>
+
+</html>
